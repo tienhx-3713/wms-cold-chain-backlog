@@ -4,6 +4,8 @@
 
 [`swp-report/report.html`](./swp-report/report.html), tạo bằng skill `tkm:estimate-swp`. Tải file về mở bằng trình duyệt để xem đủ bảng và bộ lọc. Báo cáo chỉ dùng để xem SWP: nút "Giờ" trong đó nhân một hệ số chung, mặc định 1, nên không khớp cách quy đổi ở phần 3.
 
+Báo cáo chấm 123 việc ban đầu, tổng 693 SWP. Sau đó 23 việc dài hơn 80 giờ được tách thành 49 việc con, nên trên Project có 149 việc, tổng 696 SWP. Chênh 3 SWP là do làm tròn khi tách ba việc 12 điểm. Bảng tách nằm ở `task-breakdown.md` phần 2.
+
 ## 2. Issue mẫu để kiểm
 
 Skill tự chọn 5 issue theo quy tắc cố định: nhỏ nhất, giữa, lớn nhất, lệch xa nhất, ít chắc chắn nhất.
@@ -18,9 +20,17 @@ Skill tự chọn 5 issue theo quy tắc cố định: nhỏ nhất, giữa, l�
 
 **Vì sao không sửa issue nào.** Cả 5 điểm đúng thang của skill. Khi giải thích điểm, AI từng đề xuất nâng #157 lên 5 × 2 → 8 vì số giờ mỗi màn trông thấp. Đề xuất này sai quy tắc: skill không chấm theo giờ, và thiếu thông tin chỉ làm giảm độ tin cậy, không làm tăng điểm. Người làm bài quyết định giữ nguyên nếu điểm đã đúng theo skill.
 
+Hai issue mẫu #153 và #11 sau đó được tách nhỏ. Việc con giữ Complexity đã chốt, chỉ chia Scope 8 thành 3, 3 và 2.
+
 SWP lấy từ bảng tra của skill, không cộng hai trục. Complexity 1 nhân 1,25; 2 nhân 1,5; 3 nhân 2; 5 nhân 3. Kết quả làm tròn.
 
 ## 3. Quy ra giờ
+
+**Cách đã chọn:** dùng quy ước đổi SWP ra giờ, không ước giờ trực tiếp từng issue.
+
+**Vì sao chọn cách này.** Chưa có số giờ thật của đội, nên ước trực tiếp hơn một trăm việc sẽ thành hơn một trăm lần đoán, khó kiểm và khó nhất quán. Một tỷ lệ chung thì đối chiếu được với LAB-1 và chỉ cần sửa một chỗ khi có số thật. Đổi lại, giờ của từng việc riêng lẻ kém chính xác.
+
+**Quy tắc.** Giờ = SWP × hệ số theo loại việc dưới đây. Áp cho mọi issue, không chỉnh tay issue nào.
 
 | Loại việc | Giờ cho 1 SWP | Gồm |
 |---|---|---|
@@ -33,7 +43,7 @@ SWP lấy từ bảng tra của skill, không cộng hai trục. Complexity 1 nh
 |---|---|---|---|
 | F-001 Lịch nhập | 4,5 | #35 | 6 |
 | F-004 Duyệt chênh lệch | 6 | #40, #41 | 8 |
-| F-016 Đơn hàng | 10 | #48, #49 | 12 |
+| F-016 Đơn hàng | 10 | #48, #184, #185 | 12 |
 | F-024 Kiểm khi lấy hàng | 7,5 | #56, #57 | 10 |
 | F-027 Xác nhận xuất | 6 | #62, #64 | 9 |
 | F-029 Thời gian di chuyển | 7 | #73, #74 | 9 |
@@ -41,8 +51,8 @@ SWP lấy từ bảng tra của skill, không cộng hai trục. Complexity 1 nh
 | F-041 Nhập file máy ghi | 8,5 | #116, #119 | 8 |
 | F-042 Đánh giá nhiệt độ | 8 | #117 | 6 |
 | F-043 Xem cảnh báo | 7,5 | #121 | 5 |
-| F-052 Truy xuất | 18 | #129, #130 | 15 |
-| F-053 Thu hồi | 14 | #132, #133, #134 | 22 |
+| F-052 Truy xuất | 18 | #130, #206, #207 | 15 |
+| F-053 Thu hồi | 14 | #132, #208, #209, #210, #211 | 22 |
 | F-057 Tìm nhật ký | 3,5 | #142 | 4 |
 | F-060 Master SKU | 3,5 | #137, #138 | 9 |
 | F-061 Master hợp đồng | 6,5 | #139 | 5 |
@@ -58,20 +68,20 @@ Tức 1 SWP ≈ 7,0 giờ cài đặt. Mình làm tròn lên **8 giờ**, một 
 
 | Epic | Số issue | Tổng SWP | Tổng giờ | Ghi chú |
 |---|---|---|---|---|
-| #1 Nền tảng, hạ tầng và đăng nhập | 13 | 76 | 836 |  |
-| #18 Dữ liệu và tồn kho theo vị trí | 11 | 60 | 660 |  |
-| #33 Nhập hàng và cách ly | 9 | 48 | 528 |  |
-| #46 Phân bổ và xuất hàng | 14 | 73 | 803 |  |
-| #65 Lịch xe: soạn và công bố | 9 | 53 | 583 |  |
-| #78 Giới hạn giờ lái xe tải từ 2024 | 18 | 106 | 1.136 | Lớn nhất: giới hạn giờ lái tách thành từng việc |
-| #100 Giao hàng và bằng chứng | 7 | 45 | 495 |  |
-| #110 Nhiệt độ ba dải và HACCP | 12 | 61 | 671 |  |
-| #127 Truy xuất và thu hồi | 5 | 37 | 407 |  |
+| #1 Nền tảng, hạ tầng và đăng nhập | 17 | 77 | 847 |  |
+| #18 Dữ liệu và tồn kho theo vị trí | 14 | 61 | 671 |  |
+| #33 Nhập hàng và cách ly | 11 | 48 | 528 |  |
+| #46 Phân bổ và xuất hàng | 15 | 73 | 803 |  |
+| #65 Lịch xe: soạn và công bố | 12 | 53 | 583 |  |
+| #78 Giới hạn giờ lái xe tải từ 2024 | 22 | 106 | 1.136 | Lớn nhất: giới hạn giờ lái tách thành từng việc |
+| #100 Giao hàng và bằng chứng | 9 | 45 | 495 |  |
+| #110 Nhiệt độ ba dải và HACCP | 13 | 61 | 671 |  |
+| #127 Truy xuất và thu hồi | 8 | 37 | 407 |  |
 | #135 Master, người dùng và nhật ký | 5 | 23 | 253 |  |
-| #143 Kết nối ngoài | 4 | 22 | 242 |  |
-| #148 Kiểm thử toàn hệ thống và chuyển đổi | 6 | 49 | 392 | Không gồm UAT |
+| #143 Kết nối ngoài | 5 | 22 | 242 |  |
+| #148 Kiểm thử toàn hệ thống và chuyển đổi | 8 | 50 | 400 | Không gồm UAT |
 | #155 Viết spec còn thiếu và làm rõ câu hỏi | 10 | 40 | 320 | Chưa gồm việc code của 27 màn hình |
-| **Tổng** | **123** | **693** | **7.326** | 916 ngày công |
+| **Tổng** | **149** | **696** | **7.356** | 920 ngày công |
 
 Số issue chỉ đếm việc có điểm, không đếm epic và issue gom.
 
@@ -81,7 +91,7 @@ LAB-1 tính cả 80 chức năng; LAB-5 mới chia việc code cho phần đã c
 
 | Phần | LAB-1 | LAB-5 | Chênh | Vì sao |
 |---|---|---|---|---|
-| Tồn kho, truy xuất | 36 | 83 | +47 | Tách tồn kho theo vị trí và chuyển dữ liệu cũ, LAB-1 chưa có |
+| Tồn kho, truy xuất | 36 | 84 | +48 | Tách tồn kho theo vị trí và chuyển dữ liệu cũ, LAB-1 chưa có |
 | Nhập hàng, cách ly | 53 | 66 | +13 | Thêm chuyện giữ nhiều lý do cách ly, chờ duyệt chênh lệch |
 | Phân bổ, xuất hàng | 101 | 100 | -1 | Prototype LAB-2 đã giải xong thứ tự xét lô; LAB-1 đặt hệ số phức tạp cao |
 | Lịch xe | 65 | 73 | +8 | Phần xét giờ lái chuyển hết sang dòng dưới; việc soạn lịch rõ hơn sau LAB-4 |
@@ -91,7 +101,7 @@ LAB-1 tính cả 80 chức năng; LAB-5 mới chia việc code cho phần đã c
 | Truy xuất hai chiều, thu hồi | 43 | 51 | +8 | LAB-4 thêm bước đối đủ số lượng, hủy phiếu mở nhầm |
 | Master, người dùng, nhật ký | 28 | 32 | +4 | Thêm phiên bản SKU có ngày hiệu lực |
 | Kết nối | 30 | 30 | 0 | Khớp |
-| **Tổng** | **593** | **723** | **+130** | Tăng chủ yếu ở giờ lái và tồn kho |
+| **Tổng** | **593** | **724** | **+131** | Tăng chủ yếu ở giờ lái và tồn kho |
 
 - PREMISE không đổi, nên không có chênh lệch nào đến từ thay đổi tiền đề.
 - 17 chức năng còn lại của LAB-1 (125,5 ngày công cài đặt) giữ nguyên số cũ, chờ spec ở #157–#160.
