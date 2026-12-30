@@ -25,7 +25,7 @@ Toàn bộ nội dung repo do AI (Claude Code) soạn. Phần 2 ghi rõ con ngư
 | Bước | Máy kiểm | Người |
 |---|---|---|
 | Chia task | Đủ 80 chức năng, đủ 49 chỗ lệch, đủ 36 màn hình có spec, không việc nào quá 80 giờ, không việc nào phụ thuộc vào việc không tồn tại | Đã duyệt chung, 2026-12-30; không xem từng issue |
-| Chấm SWP | Skill kiểm công thức và quy tắc | Đã xem giải thích 5 issue mẫu và giữ nguyên cả 5. Đã xem bảng giải thích 49 việc con, đồng ý sửa 3 điểm, 2026-12-30. Các việc còn lại duyệt chung, không xem từng điểm |
+| Chấm SWP | Skill kiểm công thức và quy tắc | Đã review một lượt cách chấm điểm và phê duyệt, 2026-12-30. Giữ nguyên 5 issue mẫu, sửa 3 trong 49 việc con |
 | Quy giờ, so LAB-1 | Tổng epic bằng tổng việc | Đã duyệt chung, 2026-12-30 |
 | Tạo repo và Project | Đọc lại cả 216 issue từ GitHub, so với backlog gốc: cha con, trạng thái, SWP, giờ, người phụ trách, Iteration đều khớp. Quét trước khi đăng: không có tên khách, thông tin cá nhân, khoá bí mật, đoạn chép từ RFP. Đã mở repo và Project khi không đăng nhập | Đã đồng ý tạo repo và Project công khai, với điều kiện không lộ thông tin mật |
 
@@ -49,7 +49,7 @@ Vấn đề đã gặp:
 
 **Chưa tốt**
 
-- Điểm do một AI chấm một lượt. Không có người chấm độc lập thứ hai, và người duyệt chỉ xem giải thích của 5 issue mẫu và 49 việc con, phần còn lại duyệt chung.
+- Điểm do AI chấm một lượt, người làm bài review cách chấm rồi phê duyệt. Chưa thử cho một người khác tự chấm lại từ đầu để so độ lệch.
 - 3 giờ unit test cho mỗi SWP là giả định, chưa có số đo thật.
 - 4 việc viết spec (#157–#160) còn to. Khi đến lượt phải chia theo từng màn hình.
 - Sprint 1 là giả lập nên burndown không nói gì về tốc độ thật của đội.
