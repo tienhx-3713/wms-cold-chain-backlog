@@ -35,7 +35,8 @@ Vấn đề đã gặp:
 - **Tỷ lệ giờ dựa trên mẫu chọn tay.** Bản trước lấy 7 chức năng do AI tự chọn. Nay chọn theo quy tắc cố định, ra 17 chức năng; tỷ lệ giảm từ 8 xuống 7,0 giờ, vẫn làm tròn lên 8.
 - **Giờ thiếu unit test.** Ban đầu 1 SWP được quy bằng 8 giờ, nhưng con số LAB-1 dùng để so không gồm unit test, còn điều kiện xong của issue lại có. Mình tách thành 11 giờ cho việc có code và 8 giờ cho việc khác.
 - **Skill không có nhóm cho việc viết tài liệu.** 10 việc viết spec, hỏi khách phải xếp vào nhóm Unknown với độ tin cậy thấp. Báo cáo HTML vì vậy hiện nhiều việc "ít chắc chắn" hơn thực tế.
-- **Sprint giả lập không khả thi.** Bản đầu có việc 88 giờ mà một người xong trong 6 ngày, và Sprint 2 giao một người hơn 400 giờ. Đã tách việc, xếp lại ngày xong và chia lại Sprint 2.
+- **Sprint giả lập không khả thi.** Bản đầu có việc 88 giờ mà một người xong trong 6 ngày, và Sprint 2 giao một người hơn 400 giờ. Đã tách việc, rồi dùng script xếp cả 149 việc vào 9 sprint theo phụ thuộc và số giờ của từng người.
+- **Kịch bản trễ đặt sai chỗ.** AI giả lập trễ ngay ở Sprint 1, khi đội chưa có tốc độ nào để so. Người làm bài yêu cầu chuyển sang sprint sau. Nay Sprint 1–4 xong đúng kế hoạch, Sprint 5 mới trễ.
 - **Task quá lớn.** Lần soát lại theo đề, sau khi đã đưa lên Project, cho thấy 23 việc dài hơn 80 giờ, một người không xong trong một sprint. Đã tách thành 49 việc con. Đáng ra phải kiểm điều này trước khi đăng.
 - **Việc con thừa hưởng độ khó và thiếu phụ thuộc.** Khi tách, AI giữ nguyên Complexity của việc gốc nên việc hiện một con số cũng thành 33 giờ. 11 việc con cũng chưa ghi phải chờ việc nào. Rà lại từng việc rồi sửa 3 điểm và bổ sung phụ thuộc.
 - **Gán nhầm spec.** README từng xếp ADR-005 (xét giờ lái) vào epic tồn kho, và bảng Spec → issue thiếu tên một số hàm. Đã đối chiếu lại đủ danh sách spec của LAB-4.
@@ -51,5 +52,5 @@ Vấn đề đã gặp:
 
 - 3 giờ unit test cho mỗi SWP là giả định, chưa có số đo thật.
 - 4 việc viết spec (#157–#160) còn to. Khi đến lượt phải chia theo từng màn hình.
-- Sprint 1 là giả lập nên burndown không nói gì về tốc độ thật của đội.
-- Mới xếp Sprint 1 và 2. Các sprint sau chờ tốc độ thật và câu trả lời của khách.
+- Cả 5 sprint là giả lập nên burndown không nói gì về tốc độ thật của đội.
+- Đội 24 người là giả định, chọn để kịp mốc M-02. Lịch chưa gồm việc code của 27 màn hình vừa viết xong spec.

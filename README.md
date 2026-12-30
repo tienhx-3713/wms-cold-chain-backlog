@@ -6,7 +6,7 @@ Mã học viên: sẽ bổ sung sau · Đề: Product B
 
 - Backlog chia từ bộ spec LAB-4, bản nộp ngày 2026-12-30. PREMISE không đổi so với bản đó.
 - 13 epic, 54 issue gom việc (gồm 23 việc lớn đã tách), 149 việc có điểm và giờ. Tổng 695 SWP, 7.345 giờ.
-- Sprint chạy giả lập: **Sprint 1**, 2026-11-30 đến 2026-12-11, báo cáo tại ngày làm việc thứ 8 (2026-12-09).
+- Sprint chạy giả lập: **Sprint 1 đến 5**. Sprint 1–4 xong đúng kế hoạch. Báo cáo lập ở **Sprint 5**, 2027-01-25 đến 2027-02-04, số liệu cuối ngày làm việc thứ 7 (2027-02-02).
 - Dự án, khách hàng, người phụ trách và tiến độ đều là giả định. Repo chỉ chứa nội dung tự viết. Spec nằm ở bài nộp LAB-4, ở đây chỉ nhắc tên file.
 
 ## Link
@@ -24,7 +24,7 @@ Mã học viên: sẽ bổ sung sau · Đề: Product B
 | `PREMISE.md` | Thay đổi so với tiền đề LAB-4 (không có) |
 | `task-breakdown.md` | Cách chia việc, spec nào thành issue nào, việc chịu ràng buộc đặc thù |
 | `estimate.md` | Điểm SWP, cách quy ra giờ, so với LAB-1 |
-| `progress-report.md` | Báo cáo Sprint 1, burndown, rủi ro trễ |
+| `progress-report.md` | Báo cáo Sprint 5, burndown, rủi ro trễ |
 | `AI-report.md` | Dùng AI ở đâu, soát thế nào |
 | `swp-report/` | Báo cáo HTML của skill chấm SWP và ảnh burndown |
 

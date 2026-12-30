@@ -1,56 +1,69 @@
-# Báo cáo tiến độ — Sprint 1
+# Báo cáo tiến độ — Sprint 5
 
-Iteration: **Sprint 1** · Thời gian giả lập: 2026-11-30 (thứ Hai) đến 2026-12-11 (thứ Sáu), 10 ngày làm việc · Số liệu cuối ngày 2026-12-09, ngày thứ 8
+Iteration: **Sprint 5** · Thời gian giả lập: 2027-01-25 (thứ Hai) đến 2027-02-04 (thứ Năm), 9 ngày làm việc vì nghỉ Tết từ 2027-02-05 · Số liệu cuối ngày 2027-02-02, ngày thứ 7
 
-**Sprint đang trễ.** Đã xong 40/65 SWP, theo kế hoạch phải xong 52. Dự kiến cuối sprint còn 16 SWP chuyển sang Sprint 2.
+**Sprint 5 đang trễ.** Đã xong 35/94 SWP, theo kế hoạch phải xong 54. Dự kiến cuối sprint còn 23 SWP chuyển sang Sprint 6. Bốn sprint trước đều xong đúng kế hoạch.
 
 ## 1. Trạng thái
 
 | Trạng thái | Số issue | Tổng SWP | Ghi chú |
 |---|---|---|---|
-| Done | 12 | 40 | #13, #14, #20, #80, #115, #162, #165, #167, #168, #169, #170, #171 |
-| In Review | 1 | 6 | #16 |
-| In Progress | 3 | 15 | #5, #21, #107 |
-| Blocked | 2 | 4 | #163, #164. Chờ khách trả lời |
+| Done | 9 | 35 | #41, #57, #64, #87, #98, #105, #157, #199, #210 |
+| In Review | 2 | 9 | #59, #91 |
+| In Progress | 8 | 44 | #56, #97, #132, #176, #178, #196, #204, #211 |
+| Blocked | 1 | 6 | #212. Chờ khách mở SFTP thử nghiệm |
 | Todo | 0 | 0 | Mọi việc trong sprint đã bắt đầu |
-| **Tổng** | **18** | **65** | 694 giờ |
+| **Tổng** | **20** | **94** | 1.016 giờ |
+
+**Các sprint trước:**
+
+| Sprint | Thời gian | Ngày làm việc | Kế hoạch (SWP) | Đã xong (SWP) |
+|---|---|---|---|---|
+| Sprint 1 | 2026-11-30 đến 2026-12-11 | 10 | 88 | 88 |
+| Sprint 2 | 2026-12-14 đến 2026-12-25 | 10 | 117 | 117 |
+| Sprint 3 | 2026-12-28 đến 2027-01-08 | 9 | 103 | 103 |
+| Sprint 4 | 2027-01-11 đến 2027-01-22 | 10 | 111 | 111 |
+| **Tổng** |  |  | **419** | **419** |
+
+Tính cả Sprint 5, dự án đã xong 454/695 SWP. Đội giả định có 24 người: 3 hạ tầng, 11 backend, 7 frontend, 2 test, 1 BA.
 
 ## 2. Burndown
 
-![Burndown Sprint 1](./swp-report/burndown-sprint-1.svg)
+![Burndown Sprint 5](./swp-report/burndown-sprint-5.svg)
 
 | Cuối ngày | Kế hoạch còn | Thực tế còn | Lệch | Xong trong ngày |
 |---|---|---|---|---|
-| 30/11 | 58,5 | 65 | +6,5 | — |
-| 01/12 | 52 | 64 | +12 | #162 |
-| 02/12 | 45,5 | 63 | +17,5 | #167 |
-| 03/12 | 39 | 60 | +21 | #80 |
-| 04/12 | 32,5 | 54 | +21,5 | #115, #171 |
-| 07/12 | 26 | 50 | +24 | #14 |
-| 08/12 | 19,5 | 35 | +15,5 | #20, #168, #170 |
-| 09/12 | 13 | 25 | +12 | #13, #165, #169 |
-| 10/12 | 6,5 | — | — | — |
-| 11/12 | 0 | — | — | — |
+| 25/01 | 94 | 94 | 0 | — |
+| 26/01 | 94 | 94 | 0 | — |
+| 27/01 | 92 | 92 | 0 | #199 |
+| 28/01 | 92 | 92 | 0 | — |
+| 29/01 | 83 | 86 | +3 | #64, #210 |
+| 01/02 | 65 | 77 | +12 | #41, #157 |
+| 02/02 | 40 | 59 | +19 | #57, #87, #98, #105 |
+| 03/02 | 40 | — | — | — |
+| 04/02 | 0 | — | — | — |
 
-- **Ngày 1 đến 6:** lệch tăng dần tới 24 SWP. Các việc lớn (#168, #170, #13, #20) bắt đầu cùng lúc và chỉ tính điểm khi xong hẳn, nên đường thực tế gần như nằm ngang.
-- **Ngày 7 và 8:** xong 25 SWP, lệch giảm còn 12.
-- **Nhân lực giả định:** mỗi việc một người. Hạ tầng có 3 người: Infra-1 làm #168, Infra-2 làm #170, Infra-3 làm #171 rồi #169.
-- **Xếp quá sức:** Infra-1 nhận 121 giờ và BE-2 nhận 88 giờ trong sprint 80 giờ, nên kế hoạch đã khó đạt từ đầu. Sprint 2 đã xếp lại, mỗi người tối đa 80 giờ việc mới.
-- **Phần trễ thật:** #5 phải chờ #168 xong nên ngày thứ 8 mới bắt đầu được; #163 và #164 chưa có câu trả lời của khách; #107 mất thêm thời gian vì iOS xóa dữ liệu khi máy đầy.
-- **Câu trả lời đã có (giả lập):** ở #162, #165, #167 khách giữ nguyên các giả định P-04, P-10, P-11, P-24, P-25, nên PREMISE không đổi.
-- **Dự báo:** hai ngày cuối xong #16 và #21 (9 SWP), có thể thêm một phần nhỏ. #5, #107, #163, #164 (16 SWP) nhiều khả năng chuyển sprint.
+Đường kế hoạch tính theo ngày xong dự kiến của từng việc, nên đi theo bậc. Điểm chỉ được tính khi việc xong hẳn.
+
+- **Ngày 1 đến 4:** đúng kế hoạch.
+- **Từ ngày 5:** lệch tăng từ 3 lên 19 SWP. Ba việc #59, #91, #178 đáng ra đã xong nhưng còn đang review hoặc đang làm; #211 dừng giữa chừng.
+- **#212 bị chặn:** khách chưa mở tài khoản SFTP thử nghiệm của ERP. Phần đọc file đã viết, chưa chạy thử được với máy chủ thật.
+- **#196 chậm:** kết quả làm thêm giờ lệch với bảng tính mẫu của khách ở các ca vắt qua hai tuần. Đang chờ khách xác nhận cách cộng.
+- **#132 chậm, kéo theo #211:** người phụ trách nghỉ ốm 3 ngày. Màn hình thu hồi cần dữ liệu từ hàm này nên cũng phải chờ.
+- **#178 chậm:** tìm thấy thêm hàm còn đọc trạng thái cũ trên lô, nhiều hơn lúc lập kế hoạch.
+- **Dự báo:** hai ngày cuối xong thêm 36 SWP. #196, #132, #211, #212 (23 SWP) chuyển sang Sprint 6.
 
 ## 3. Rủi ro trễ
 
-Mốc tham chiếu theo lịch LAB-1: M-02 xong phần code 2027-03-12; M-04 xong test 2027-04-02; go-live 2027-06-01.
+Mốc theo lịch LAB-1: M-02 xong phần code 2027-03-12; M-04 xong test 2027-04-02; go-live 2027-06-01. Theo kế hoạch, việc code cuối cùng xong ngày 2027-03-04, còn dư 6 ngày làm việc trước M-02.
 
 | Rủi ro | Issue | Ảnh hưởng tới mốc nào | Hành động | Ai làm, khi nào |
 |---|---|---|---|---|
-| Tốc độ thấp hơn mức cần: 40 SWP sau 8 ngày | Toàn bộ; còn 655 SWP | M-02. Còn 6,5 sprint, cần khoảng 100 SWP mỗi sprint, chưa tính 27 màn hình thiếu spec | Nhóm hiện tại chỉ làm được khoảng 50 đến 60 SWP mỗi sprint. Trình khách hai phương án: thêm người, hoặc lùi các màn không thuộc ràng buộc luật và nhiệt độ. Đo lại tốc độ sau Sprint 2 | PM trình 2026-12-14, đo lại 2026-12-25 |
-| PWA trên iOS không giữ được dữ liệu 8 giờ | #107 → #108, #109 | M-02. Đổi sang ứng dụng native thì phải estimate lại epic #100 | Chốt kết quả thử, chọn giữ hay đổi ADR-007 | FE-2 và tech lead, 2026-12-14 |
-| Khách chưa trả lời về SSO, file ERP, dòng máy | #164 → #8, #144, #107 | Sprint 2 (#8), rồi M-02 | Gửi lại với hạn trả lời. Quá hạn thì làm #8 trên nhà cung cấp giả lập | BA-1, hạn 2026-12-11 |
-| Chưa chốt dịch vụ bản đồ | #163 → #73 | M-02 của phần lập lịch | Làm #73 với dịch vụ giả, giữ phần nối riêng để thay sau | BE-6, từ 2026-12-14 |
-| Pipeline chậm làm mọi việc của Sprint 2 phát hành bằng tay | #5 | Sprint 2 | Chỉ làm dev và test trước, hai môi trường còn lại sang Sprint 2 | Infra-1, 2026-12-11 |
-| **Bộ xét giờ lái** dồn vào một người | #86–#92 và các việc con | M-02. Đây là việc chặn công bố lịch và test luật #94, #150 | Giữ #86, #87, #195 ở Sprint 2, không nhường chỗ cho việc chuyển sprint. Giao #87, #197, #199 cho BE-2 để có người thứ hai hiểu phần này | PM và BE-1, 2026-12-14 |
+| Việc chuyển sang dồn vào Sprint 6, chỉ có 6 ngày làm việc vì Tết | #196, #132, #211, #212 | M-02. Không xong trong Sprint 6 thì mất 6 ngày dư | Lùi #209 và #213 sang Sprint 7, giao BE-11 (77 giờ). Trong Sprint 6, giao #205 cho BE-4 và #113 cho FE-6 để BE-8, FE-1 làm nốt #132, #211 | PM, 2027-02-03 |
+| Khách chưa mở SFTP thử nghiệm | #212 → #213, #149 | M-02 của phần kết nối; sau đó M-04 | Gửi lại yêu cầu kèm hạn. Trong lúc chờ, chạy thử trên máy chủ SFTP nội bộ | BA-1 gửi 2027-02-03, hạn khách mở 2027-02-12 |
+| **Giờ làm thêm 960** tính lệch với bảng của khách | #196 → #93, #94 | M-02. Sai cách tính thì công bố lịch trái luật | Gửi khách ba ca ví dụ để chốt cách cộng. BE-1 làm #93 trước với các giới hạn đã xong, ghép #196 sau | BA-1 gửi 2027-02-03; BE-5 sửa xong 2027-02-16 |
+| Phần thu hồi chậm dây chuyền | #132 → #208, #209, #211 | M-02 của epic #127 | BE-7 hỗ trợ BE-8 sau khi xong #176. FE-1 làm trước phần không cần dữ liệu thu hồi | BE-8 và BE-7, 2027-02-15 |
+| Bỏ cột cũ trên lô khi còn hàm đang đọc | #178 → #179 | M-02. Bỏ sớm làm hỏng tra cứu tồn kho | Chỉ bắt đầu #179 khi toàn bộ test DB đạt trên bản đã sửa | BE-9 và BE-3, 2027-02-12 |
+| 27 màn hình đã có spec nhưng chưa chia việc code | #157–#160 | M-02. Theo LAB-1 cần khoảng 170 ngày công (125,5 cài đặt cộng 35% unit test), trong khi tuần cuối trước M-02 chỉ trống khoảng 90 | Trình khách danh sách màn làm trước M-02 và màn lùi lại; chia issue sau khi khách duyệt spec | PM trình 2027-02-15, khách chốt 2027-02-19 |
 
-**Đề nghị cho Sprint 2:** xếp 41 SWP việc mới, cộng 16 SWP chuyển sang. Việc mới không ai quá 80 giờ. #5 giao Infra-1, #107 giao FE-2, #163 và #164 giao BA-1: cả ba chưa có việc mới ở Sprint 2.
+**Đề nghị cho Sprint 6:** kế hoạch ban đầu 45 SWP, cộng 23 SWP chuyển sang, trừ 7 SWP lùi sang Sprint 7, còn 61 SWP. BE-5 và BE-10 không có việc mới ở Sprint 6 nên làm tiếp #196 và #212.

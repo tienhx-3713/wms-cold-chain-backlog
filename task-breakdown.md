@@ -7,7 +7,7 @@
 - **Dừng chia** khi một người làm xong trong một sprint, tức không quá 80 giờ. **Tách tiếp thành sub-issue** khi dài hơn: 23 việc đã tách như vậy, xem bảng ở phần 2. Khi tách thì chia Scope, giữ Complexity của việc gốc, trừ khi nội dung việc con cho thấy khác.
 - **Điểm và giờ** ghi ở việc cuối cùng, trong hai trường SWP và Giờ ước tính. Issue gom và epic có hai trường riêng, Tổng SWP con và Tổng giờ con, để không cộng trùng.
 - **Người phụ trách** là giả định. Issue gom và epic ghi người nhận nhiều giờ nhất trong các việc con.
-- **Iteration** chỉ xếp cho việc của Sprint 1 và Sprint 2. Việc còn lại để trống, chờ tốc độ thật của đội.
+- **Iteration:** mọi việc có điểm đều được xếp vào Sprint 1 đến 9, theo thứ tự phụ thuộc và không ai quá 80 giờ một sprint. Sprint 8 và 9 dành cho test toàn hệ thống. Issue gom và epic trải qua nhiều sprint nên để trống.
 - **Xong** nghĩa là: đủ các dòng "Xong khi" trong issue, có unit test, qua review, chạy được ở môi trường dev. Việc viết spec xong khi tech lead đã soát; việc hỏi khách xong khi có trả lời bằng văn bản.
 - **Phụ thuộc** ghi ở cuối issue. Việc chưa đủ đầu vào thì để trạng thái Blocked.
 
