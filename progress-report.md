@@ -46,7 +46,7 @@ Mốc tham chiếu theo lịch LAB-1: M-02 xong phần code 2027-03-12; M-04 xon
 
 | Rủi ro | Issue | Ảnh hưởng tới mốc nào | Hành động | Ai làm, khi nào |
 |---|---|---|---|---|
-| Tốc độ thấp hơn mức cần: 40 SWP sau 8 ngày | Toàn bộ; còn 656 SWP | M-02. Còn 6,5 sprint, cần khoảng 100 SWP mỗi sprint, chưa tính 27 màn hình thiếu spec | Nhóm hiện tại chỉ làm được khoảng 50 đến 60 SWP mỗi sprint. Trình khách hai phương án: thêm người, hoặc lùi các màn không thuộc ràng buộc luật và nhiệt độ. Đo lại tốc độ sau Sprint 2 | PM trình 2026-12-14, đo lại 2026-12-25 |
+| Tốc độ thấp hơn mức cần: 40 SWP sau 8 ngày | Toàn bộ; còn 655 SWP | M-02. Còn 6,5 sprint, cần khoảng 100 SWP mỗi sprint, chưa tính 27 màn hình thiếu spec | Nhóm hiện tại chỉ làm được khoảng 50 đến 60 SWP mỗi sprint. Trình khách hai phương án: thêm người, hoặc lùi các màn không thuộc ràng buộc luật và nhiệt độ. Đo lại tốc độ sau Sprint 2 | PM trình 2026-12-14, đo lại 2026-12-25 |
 | PWA trên iOS không giữ được dữ liệu 8 giờ | #107 → #108, #109 | M-02. Đổi sang ứng dụng native thì phải estimate lại epic #100 | Chốt kết quả thử, chọn giữ hay đổi ADR-007 | FE-2 và tech lead, 2026-12-14 |
 | Khách chưa trả lời về SSO, file ERP, dòng máy | #164 → #8, #144, #107 | Sprint 2 (#8), rồi M-02 | Gửi lại với hạn trả lời. Quá hạn thì làm #8 trên nhà cung cấp giả lập | BA-1, hạn 2026-12-11 |
 | Chưa chốt dịch vụ bản đồ | #163 → #73 | M-02 của phần lập lịch | Làm #73 với dịch vụ giả, giữ phần nối riêng để thay sau | BE-6, từ 2026-12-14 |

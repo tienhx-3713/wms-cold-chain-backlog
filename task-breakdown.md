@@ -4,7 +4,7 @@
 
 - **Epic** là một mảng nghiệp vụ hoặc một ràng buộc lớn. **Issue** gom các việc của một màn hình hay một hàm xử lý. **Sub-issue** là việc giao cho một người. Epic nhỏ thì việc nằm thẳng dưới epic; việc lớn thì có thêm một tầng con.
 - **Độ hạt:** một việc có một đầu mối, một phần spec, một kết quả kiểm được. Màn hình, API và hàm DB tách riêng khi hai người làm song song được.
-- **Dừng chia** khi một người làm xong trong một sprint, tức không quá 80 giờ. **Tách tiếp thành sub-issue** khi dài hơn: 23 việc đã tách như vậy, xem bảng ở phần 2. Khi tách thì chia Scope, giữ nguyên Complexity.
+- **Dừng chia** khi một người làm xong trong một sprint, tức không quá 80 giờ. **Tách tiếp thành sub-issue** khi dài hơn: 23 việc đã tách như vậy, xem bảng ở phần 2. Khi tách thì chia Scope, giữ Complexity của việc gốc, trừ khi nội dung việc con cho thấy khác.
 - **Điểm và giờ** ghi ở việc cuối cùng, trong hai trường SWP và Giờ ước tính. Issue gom và epic có hai trường riêng, Tổng SWP con và Tổng giờ con, để không cộng trùng.
 - **Người phụ trách** là giả định. Issue gom và epic ghi người nhận nhiều giờ nhất trong các việc con.
 - **Iteration** chỉ xếp cho việc của Sprint 1 và Sprint 2. Việc còn lại để trống, chờ tốc độ thật của đội.
@@ -55,7 +55,7 @@
 |---|---|---|
 | #3 Dựng mạng, ALB, WAF và ECS Fargate bằng Terraform | 5 × 2 → 8 | #168 Dựng VPC, ALB và ECS Fargate cho 4 môi trường (5); #169 Bật WAF và chặn đường vào thẳng ECS (3) |
 | #4 Dựng RDS PostgreSQL Multi-AZ, S3, KMS, Secrets Manager | 5 × 2 → 8 | #170 Dựng RDS PostgreSQL Multi-AZ và sao lưu liên tục (5); #171 Dựng S3, KMS và Secrets Manager (3) |
-| #11 Thay kiểm quyền theo Supabase bằng kiểm vai trò trong hàm DB | 8 × 2 → 12 | #172 Đổi hàm DB sang kiểm vai trò của người dùng trong transaction (5); #173 Bỏ policy theo Supabase và thu quyền ghi thẳng bảng (5); #174 Test quyền của 10 vai trò cho 83 API (3) |
+| #11 Thay kiểm quyền theo Supabase bằng kiểm vai trò trong hàm DB | 8 × 2 → 12 | #172 Đổi hàm DB sang kiểm vai trò của người dùng trong transaction (5); #173 Bỏ policy theo Supabase và thu quyền ghi thẳng bảng (5); #174 Test quyền của 10 vai trò cho 83 API (5) |
 | #22 Chuyển dữ liệu lô cũ sang stock_units và đối chiếu tổng | 5 × 3 → 10 | #175 Viết script chuyển lô cũ thành đơn vị tồn (6); #176 Đổi khóa ngoại sang đơn vị tồn (4) |
 | #23 Sửa các hàm và truy vấn đang đọc trạng thái trên lô | 8 × 2 → 12 | #177 Sửa hàm nhập, cách ly và phân bổ sang đọc stock_units (5); #178 Sửa hàm lấy hàng, xuất và giao sang đọc stock_units (5); #179 Sửa truy vấn tra cứu và bỏ cột cũ trên lô (3) |
 | #37 Hàm inspect_inbound: chốt kiểm, tạo lô và đơn vị tồn | 5 × 3 → 10 | #180 inspect_inbound: kiểm số lượng, ngày, hạn, truy xuất và dải nhiệt (6); #181 inspect_inbound: tạo lô, đơn vị tồn và tự cách ly (4) |
@@ -67,9 +67,9 @@
 | #84 Bảng tổng giờ theo ca và việc tính lại | 3 × 5 → 9 | #192 Bảng tổng giờ theo ca, nối thực tế với kế hoạch (6); #193 Tính lại tổng giờ khi lịch hoặc giờ thay đổi (3) |
 | #88 Xét ràng buộc ngày 24 giờ, phần trùng ca sau và giờ nghỉ | 3 × 5 → 9 | #194 Xét ràng buộc ngày 13 đến 15 giờ và phần trùng ca sau (6); #195 Xét giờ nghỉ giữa hai ca (3) |
 | #90 Xét lũy kế tháng, năm và giờ làm thêm 960 | 3 × 5 → 9 | #196 Xét giờ làm thêm 960, không tính trùng (6); #197 Xét lũy kế tháng 284 giờ và năm 3.300 giờ (3) |
-| #92 Xét lại ngày trước và ngày sau khi công bố | 3 × 5 → 9 | #198 Tính lại mọi giới hạn của hai ngày liền kề (6); #199 Ghi rõ ngày bị ảnh hưởng và chặn công bố (3) |
+| #92 Xét lại ngày trước và ngày sau khi công bố | 3 × 5 → 9 | #198 Tính lại mọi giới hạn của hai ngày liền kề (6); #199 Ghi rõ ngày bị ảnh hưởng và chặn công bố (2) |
 | #104 Màn hình 納品・POD trên điện thoại | 5 × 2 → 8 | #200 納品・POD: các bước giao, ảnh và chữ ký (5); #201 納品・POD: vị trí thiết bị và lý do từ chối (3) |
-| #108 Hàng đợi mã hóa trên thiết bị | 3 × 5 → 9 | #202 Lưu bản ghi giao hàng đã mã hóa trên thiết bị (6); #203 Hiện số bản ghi đang chờ gửi (3) |
+| #108 Hàng đợi mã hóa trên thiết bị | 3 × 5 → 9 | #202 Lưu bản ghi giao hàng đã mã hóa trên thiết bị (6); #203 Hiện số bản ghi đang chờ gửi (1) |
 | #118 Tìm hàng có mặt lúc vượt ngưỡng và cách ly | 3 × 5 → 9 | #204 Dựng lại vị trí hàng lúc vượt ngưỡng (6); #205 Cách ly hàng trong kho và ghi hàng đã xuất vào phiếu (3) |
 | #129 Hàm và API トレース検索 | 5 × 3 → 10 | #206 Truy xuất xuôi và ngược trong DB (6); #207 API トレース検索 và tốc độ trên dữ liệu một năm (4) |
 | #133 Hàm và API đối số lượng, đóng phiếu thu hồi | 5 × 2 → 8 | #208 Ghi số thu, số hủy, liên hệ khách và việc cần làm (5); #209 Điều kiện đóng và hủy phiếu thu hồi (3) |

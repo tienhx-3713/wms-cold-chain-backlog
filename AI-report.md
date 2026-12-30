@@ -25,7 +25,7 @@ Toàn bộ nội dung repo do AI (Claude Code) soạn. Phần 2 ghi rõ con ngư
 | Bước | Máy kiểm | Người |
 |---|---|---|
 | Chia task | Đủ 80 chức năng, đủ 49 chỗ lệch, đủ 36 màn hình có spec, không việc nào quá 80 giờ, không việc nào phụ thuộc vào việc không tồn tại | Chưa duyệt từng issue |
-| Chấm SWP | Skill kiểm công thức và quy tắc | Đã xem giải thích 5 issue mẫu và giữ nguyên cả 5, 2026-12-30. Các việc còn lại, gồm 49 việc tách sau đó, chưa xem từng điểm |
+| Chấm SWP | Skill kiểm công thức và quy tắc | Đã xem giải thích 5 issue mẫu và giữ nguyên cả 5. Đã xem bảng giải thích 49 việc con, đồng ý sửa 3 điểm, 2026-12-30. Các việc còn lại chưa xem từng điểm |
 | Quy giờ, so LAB-1 | Tổng epic bằng tổng việc | Chưa duyệt riêng |
 | Tạo repo và Project | Đọc lại cả 216 issue từ GitHub, so với backlog gốc: cha con, trạng thái, SWP, giờ, người phụ trách, Iteration đều khớp. Quét trước khi đăng: không có tên khách, thông tin cá nhân, khoá bí mật, đoạn chép từ RFP. Đã mở repo và Project khi không đăng nhập | Đã đồng ý tạo repo và Project công khai, với điều kiện không lộ thông tin mật |
 
@@ -37,6 +37,7 @@ Vấn đề đã gặp:
 - **Skill không có nhóm cho việc viết tài liệu.** 10 việc viết spec, hỏi khách phải xếp vào nhóm Unknown với độ tin cậy thấp. Báo cáo HTML vì vậy hiện nhiều việc "ít chắc chắn" hơn thực tế.
 - **Sprint giả lập không khả thi.** Bản đầu có việc 88 giờ mà một người xong trong 6 ngày, và Sprint 2 giao một người hơn 400 giờ. Đã tách việc, xếp lại ngày xong và chia lại Sprint 2.
 - **Task quá lớn.** Lần soát lại theo đề, sau khi đã đưa lên Project, cho thấy 23 việc dài hơn 80 giờ, một người không xong trong một sprint. Đã tách thành 49 việc con. Đáng ra phải kiểm điều này trước khi đăng.
+- **Việc con thừa hưởng độ khó và thiếu phụ thuộc.** Khi tách, AI giữ nguyên Complexity của việc gốc nên việc hiện một con số cũng thành 33 giờ. 11 việc con cũng chưa ghi phải chờ việc nào. Rà lại từng việc rồi sửa 3 điểm và bổ sung phụ thuộc.
 - **Gán nhầm spec.** README từng xếp ADR-005 (xét giờ lái) vào epic tồn kho, và bảng Spec → issue thiếu tên một số hàm. Đã đối chiếu lại đủ danh sách spec của LAB-4.
 
 ## 3. Nhìn lại
@@ -48,7 +49,7 @@ Vấn đề đã gặp:
 
 **Chưa tốt**
 
-- Điểm do một AI chấm một lượt. Không có người chấm độc lập thứ hai, và chỉ 5 trong 123 việc được đưa cho người duyệt.
+- Điểm do một AI chấm một lượt. Không có người chấm độc lập thứ hai, và người duyệt mới xem 5 issue mẫu và 49 việc con.
 - 3 giờ unit test cho mỗi SWP là giả định, chưa có số đo thật.
 - 4 việc viết spec (#157–#160) còn to. Khi đến lượt phải chia theo từng màn hình.
 - Sprint 1 là giả lập nên burndown không nói gì về tốc độ thật của đội.

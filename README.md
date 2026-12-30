@@ -5,7 +5,7 @@ Mã học viên: sẽ bổ sung sau · Đề: Product B
 ## Tổng quan
 
 - Backlog chia từ bộ spec LAB-4, bản nộp ngày 2026-12-30. PREMISE không đổi so với bản đó.
-- 13 epic, 54 issue gom việc (gồm 23 việc lớn đã tách), 149 việc có điểm và giờ. Tổng 696 SWP, 7.356 giờ.
+- 13 epic, 54 issue gom việc (gồm 23 việc lớn đã tách), 149 việc có điểm và giờ. Tổng 695 SWP, 7.345 giờ.
 - Sprint chạy giả lập: **Sprint 1**, 2026-11-30 đến 2026-12-11, báo cáo tại ngày làm việc thứ 8 (2026-12-09).
 - Dự án, khách hàng, người phụ trách và tiến độ đều là giả định. Repo chỉ chứa nội dung tự viết. Spec nằm ở bài nộp LAB-4, ở đây chỉ nhắc tên file.
 
