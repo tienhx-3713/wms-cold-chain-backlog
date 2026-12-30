@@ -49,7 +49,6 @@ Vấn đề đã gặp:
 
 **Chưa tốt**
 
-- Điểm do AI chấm một lượt, người làm bài review cách chấm rồi phê duyệt. Chưa thử cho một người khác tự chấm lại từ đầu để so độ lệch.
 - 3 giờ unit test cho mỗi SWP là giả định, chưa có số đo thật.
 - 4 việc viết spec (#157–#160) còn to. Khi đến lượt phải chia theo từng màn hình.
 - Sprint 1 là giả lập nên burndown không nói gì về tốc độ thật của đội.
