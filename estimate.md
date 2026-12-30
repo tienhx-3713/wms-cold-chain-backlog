@@ -1,0 +1,99 @@
+# Estimate
+
+## 1. Báo cáo HTML
+
+[`swp-report/report.html`](./swp-report/report.html), tạo bằng skill `tkm:estimate-swp`. Tải file về mở bằng trình duyệt để xem đủ bảng và bộ lọc.
+
+## 2. Issue mẫu để kiểm
+
+Skill tự chọn 5 issue theo quy tắc cố định: nhỏ nhất, giữa, lớn nhất, lệch xa nhất, ít chắc chắn nhất.
+
+| Issue | Skill chấm (Scope × Complexity → SWP) | Người chốt | Lý do |
+|---|---|---|---|
+| #162 Làm rõ kỳ tính và ngoại lệ giờ lái (nhỏ nhất) | 1 × 1 → 1 | 1 | Giữ nguyên. Một bộ câu hỏi, sửa một chỗ trong PREMISE; không tính thời gian chờ khách |
+| #123 Màn hình 逸脱ケース (giữa) | 3 × 2 → 5 | 5 | Giữ nguyên. Một màn nhưng nhiều vùng, phiếu có nhiều trạng thái và phân quyền; API là issue khác |
+| #153 Kiểm bảo mật và quyền theo 10 vai trò (lớn nhất) | 8 × 2 → 12 | 12 | Giữ nguyên. Ma trận 10 vai trò × 83 API nên rộng, cách thử lặp lại được |
+| #11 Thay kiểm quyền theo Supabase bằng kiểm vai trò trong hàm DB (lệch xa mức giữa) | 8 × 2 → 12 | 12 | Giữ nguyên. Đụng mọi hàm và policy, cách sửa lặp lại; #153 kiểm quyền lại lần nữa |
+| #157 Spec kho: dải nhiệt tạm, cất hàng, chuyển vị trí, kiểm kê (7 màn) (ít chắc chắn nhất) | 5 × 1 → 6 | 6 | Giữ nguyên. Bảy màn viết theo mẫu có sẵn; kiểm kê chưa có bảng là chỗ thiếu thông tin, không cộng vào độ khó |
+
+**Vì sao không sửa issue nào.** Cả 5 điểm đúng thang của skill. Khi giải thích điểm, AI từng đề xuất nâng #157 lên 5 × 2 → 8 vì số giờ mỗi màn trông thấp. Đề xuất này sai quy tắc: skill không chấm theo giờ, và thiếu thông tin chỉ làm giảm độ tin cậy, không làm tăng điểm. Người làm bài quyết định giữ nguyên nếu điểm đã đúng theo skill.
+
+SWP lấy từ bảng tra của skill, không cộng hai trục. Complexity 1 nhân 1,25; 2 nhân 1,5; 3 nhân 2; 5 nhân 3. Kết quả làm tròn.
+
+## 3. Quy ra giờ
+
+| Loại việc | Giờ cho 1 SWP | Gồm |
+|---|---|---|
+| Có code (label `implement`) | **11** | 8 giờ làm và review, 3 giờ unit test |
+| Test hệ thống, viết spec, hỏi khách | **8** | Không cần unit test |
+
+**Vì sao 8 giờ.** Lấy mọi chức năng nghiệp vụ của LAB-1 trùng trọn với việc ở LAB-5: issue không gánh chức năng khác và không còn phần chờ spec. Có 17 chức năng như vậy:
+
+| Chức năng LAB-1 | Cài đặt ở LAB-1 (ngày công) | Việc ở LAB-5 | SWP |
+|---|---|---|---|
+| F-001 Lịch nhập | 4,5 | #35 | 6 |
+| F-004 Duyệt chênh lệch | 6 | #40, #41 | 8 |
+| F-016 Đơn hàng | 10 | #48, #49 | 12 |
+| F-024 Kiểm khi lấy hàng | 7,5 | #56, #57 | 10 |
+| F-027 Xác nhận xuất | 6 | #62, #64 | 9 |
+| F-029 Thời gian di chuyển | 7 | #73, #74 | 9 |
+| F-034 Lịch trong ngày của tài xế | 6,5 | #102 | 5 |
+| F-041 Nhập file máy ghi | 8,5 | #116, #119 | 8 |
+| F-042 Đánh giá nhiệt độ | 8 | #117 | 6 |
+| F-043 Xem cảnh báo | 7,5 | #121 | 5 |
+| F-052 Truy xuất | 18 | #129, #130 | 15 |
+| F-053 Thu hồi | 14 | #132, #133, #134 | 22 |
+| F-057 Tìm nhật ký | 3,5 | #142 | 4 |
+| F-060 Master SKU | 3,5 | #137, #138 | 9 |
+| F-061 Master hợp đồng | 6,5 | #139 | 5 |
+| F-072 Email | 3,5 | #147 | 5 |
+| F-076 Xuất tồn cho ERP | 3,5 | #145 | 3 |
+| **Tổng** | **124** |  | **141** |
+
+Tức 1 SWP ≈ 7,0 giờ cài đặt. Mình làm tròn lên **8 giờ**, một ngày công. Từng dòng lệch nhiều, nên tỷ lệ này dùng cho tổng, không dùng để đánh giá một việc hay một người.
+
+**Vì sao thêm 3 giờ.** LAB-1 cộng 70% cho detail design và unit test. Detail design đã làm ở LAB-4. Mình giả định unit test chiếm nửa còn lại, 35% của 8 giờ, làm tròn lên 3.
+
+## 4. Tổng theo epic
+
+| Epic | Số issue | Tổng SWP | Tổng giờ | Ghi chú |
+|---|---|---|---|---|
+| #1 Nền tảng, hạ tầng và đăng nhập | 13 | 76 | 836 |  |
+| #18 Dữ liệu và tồn kho theo vị trí | 11 | 60 | 660 |  |
+| #33 Nhập hàng và cách ly | 9 | 48 | 528 |  |
+| #46 Phân bổ và xuất hàng | 14 | 73 | 803 |  |
+| #65 Lịch xe: soạn và công bố | 9 | 53 | 583 |  |
+| #78 Giới hạn giờ lái xe tải từ 2024 | 18 | 106 | 1.136 | Lớn nhất: giới hạn giờ lái tách thành từng việc |
+| #100 Giao hàng và bằng chứng | 7 | 45 | 495 |  |
+| #110 Nhiệt độ ba dải và HACCP | 12 | 61 | 671 |  |
+| #127 Truy xuất và thu hồi | 5 | 37 | 407 |  |
+| #135 Master, người dùng và nhật ký | 5 | 23 | 253 |  |
+| #143 Kết nối ngoài | 4 | 22 | 242 |  |
+| #148 Kiểm thử toàn hệ thống và chuyển đổi | 6 | 49 | 392 | Không gồm UAT |
+| #155 Viết spec còn thiếu và làm rõ câu hỏi | 10 | 40 | 320 | Chưa gồm việc code của 27 màn hình |
+| **Tổng** | **123** | **693** | **7.326** | 916 ngày công |
+
+Số issue chỉ đếm việc có điểm, không đếm epic và issue gom.
+
+## 5. So với estimate LAB-1
+
+LAB-1 tính cả 80 chức năng; LAB-5 mới chia việc code cho phần đã có spec. Bảng dưới chỉ so các chức năng có ở cả hai bên, đơn vị ngày công. Số LAB-1 là phần cài đặt cộng 35% unit test, để cùng phạm vi với LAB-5.
+
+| Phần | LAB-1 | LAB-5 | Chênh | Vì sao |
+|---|---|---|---|---|
+| Tồn kho, truy xuất | 36 | 83 | +47 | Tách tồn kho theo vị trí và chuyển dữ liệu cũ, LAB-1 chưa có |
+| Nhập hàng, cách ly | 53 | 66 | +13 | Thêm chuyện giữ nhiều lý do cách ly, chờ duyệt chênh lệch |
+| Phân bổ, xuất hàng | 101 | 100 | -1 | Prototype LAB-2 đã giải xong thứ tự xét lô; LAB-1 đặt hệ số phức tạp cao |
+| Lịch xe | 65 | 73 | +8 | Phần xét giờ lái chuyển hết sang dòng dưới; việc soạn lịch rõ hơn sau LAB-4 |
+| Giờ lái | 74 | 142 | +68 | LAB-1 coi việc xét luật là một chức năng. LAB-4 tìm ra cách tính riêng cho từng giới hạn, việc trước và sau ca, ngày nghỉ, xét lại ngày liền kề |
+| Giao hàng | 72 | 62 | -10 | LAB-1 đặt hệ số phức tạp cao cho phần mất mạng; LAB-5 thử trên máy thật trước (#107) nên phần sau rõ hơn |
+| Nhiệt độ, HACCP | 91 | 84 | -7 | Gần khớp |
+| Truy xuất hai chiều, thu hồi | 43 | 51 | +8 | LAB-4 thêm bước đối đủ số lượng, hủy phiếu mở nhầm |
+| Master, người dùng, nhật ký | 28 | 32 | +4 | Thêm phiên bản SKU có ngày hiệu lực |
+| Kết nối | 30 | 30 | 0 | Khớp |
+| **Tổng** | **593** | **723** | **+130** | Tăng chủ yếu ở giờ lái và tồn kho |
+
+- PREMISE không đổi, nên không có chênh lệch nào đến từ thay đổi tiền đề.
+- 17 chức năng còn lại của LAB-1 (125,5 ngày công cài đặt) giữ nguyên số cũ, chờ spec ở #157–#160.
+- Chức năng mới có một phần spec thì LAB-5 chỉ gồm phần đó: F-010, F-033, F-038, F-039, F-063, F-065, F-067. Phần màn hình còn lại chưa có trong cột LAB-5, nên cột này thấp hơn thật một ít.
+- Không so epic #1, #148 và #155. LAB-1 tính hạ tầng, test hệ thống và viết spec theo giai đoạn, không theo chức năng; 4 chức năng đăng nhập và phần chung (F-068, F-070, F-071, F-073) vì vậy cũng để ngoài bảng.

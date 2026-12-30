@@ -1,0 +1,45 @@
+# AI report
+
+Toàn bộ nội dung repo do AI (Claude Code) soạn. Phần 2 ghi rõ con người đã xem gì.
+
+## 1. Dùng AI cho từng việc
+
+| Việc | Skill, công cụ | Cách làm |
+|---|---|---|
+| Chia task | Claude Code, không dùng skill riêng | Đưa bộ spec LAB-4, yêu cầu mỗi việc chỉ có một phần spec, một đầu mối và một điều kiện xong kiểm được. Từng giới hạn giờ lái phải là một việc. Backlog là một file dữ liệu; script sinh nội dung issue và các bảng Markdown |
+| Chấm SWP | `tkm:estimate-swp` | AI chấm Scope và Complexity kèm lý do cho từng việc. Script của skill tra bảng ra SWP, kiểm phép tính, chọn 5 issue mẫu và tạo báo cáo HTML |
+| Quy ra giờ | Script đối chiếu với LAB-1 | Tìm chức năng LAB-1 trùng trọn với việc LAB-5, so ngày công với SWP rồi rút ra tỷ lệ |
+| Báo cáo tiến độ | Script | Trạng thái và ngày xong là dữ liệu giả lập. Số còn lại mỗi ngày, burndown, bảng trạng thái đều tính từ dữ liệu đó |
+| Ghi lên GitHub Project | Agent chạy `gh` (GitHub CLI) | Agent chạy một script theo từng bước: tạo 167 issue đúng thứ tự số, nối cha con, tạo trường, rồi ghi SWP và giờ từ đúng file kết quả đã duyệt. Điểm không gõ tay. Mỗi bước lưu tiến độ để chạy lại không tạo trùng |
+
+## 2. Soát kết quả
+
+| Bước | Máy kiểm | Người |
+|---|---|---|
+| Chia task | Đủ 80 chức năng, đủ 49 chỗ lệch, đủ 36 màn hình có spec, không việc nào phụ thuộc vào việc không tồn tại | Chưa duyệt từng issue |
+| Chấm SWP | Skill kiểm công thức và quy tắc | Đã xem giải thích 5 issue mẫu và giữ nguyên cả 5, 2026-12-30. 118 việc còn lại chưa xem từng điểm |
+| Quy giờ, so LAB-1 | Tổng epic bằng tổng việc | Chưa duyệt riêng |
+| Tạo repo và Project | Đọc lại cả 167 issue từ GitHub, so với backlog gốc: cha con, trạng thái, SWP, giờ, người phụ trách, Iteration đều khớp. Quét trước khi đăng: không có tên khách, thông tin cá nhân, khoá bí mật, đoạn chép từ RFP | Đã đồng ý tạo repo và Project công khai, với điều kiện không lộ thông tin mật |
+
+Vấn đề đã gặp:
+
+- **Spec thiếu thì task thiếu.** Backlog bản đầu có 94 việc, chia từ bản LAB-4 chỉ có 14 màn hình. Người làm bài phát hiện LAB-4 thiếu so với 35 màn đã chốt ở LAB-2. Sau khi bổ sung spec, backlog tăng lên 123 việc, thêm hai epic truy xuất, thu hồi và master. Điểm, giờ và phần so LAB-1 đều tính lại.
+- **Tỷ lệ giờ dựa trên mẫu chọn tay.** Bản trước lấy 7 chức năng do AI tự chọn. Nay chọn theo quy tắc cố định, ra 17 chức năng; tỷ lệ giảm từ 8 xuống 7,0 giờ, vẫn làm tròn lên 8.
+- **Giờ thiếu unit test.** Ban đầu 1 SWP được quy bằng 8 giờ, nhưng con số LAB-1 dùng để so không gồm unit test, còn điều kiện xong của issue lại có. Mình tách thành 11 giờ cho việc có code và 8 giờ cho việc khác.
+- **Skill không có nhóm cho việc viết tài liệu.** 10 việc viết spec, hỏi khách phải xếp vào nhóm Unknown với độ tin cậy thấp. Báo cáo HTML vì vậy hiện nhiều việc "ít chắc chắn" hơn thực tế.
+- **Sprint giả lập không khả thi.** Bản đầu có việc 88 giờ mà một người xong trong 6 ngày. Đã xếp lại ngày xong và ghi rõ 3 người hạ tầng cùng làm hai việc lớn nhất.
+
+## 3. Nhìn lại
+
+**Hiệu quả**
+
+- Issue, bảng và báo cáo sinh từ một nguồn, nên số ở Project, `estimate.md` và `progress-report.md` khớp nhau.
+- So với LAB-1 cho thấy đúng chỗ bị ước thiếu: phần giờ lái tăng nhiều nhất, vì mỗi giới hạn có cách tính riêng.
+
+**Chưa tốt**
+
+- Điểm do một AI chấm một lượt. Không có người chấm độc lập thứ hai, và chỉ 5 trong 123 việc được đưa cho người duyệt.
+- 3 giờ unit test cho mỗi SWP là giả định, chưa có số đo thật.
+- 4 việc viết spec (#157–#160) còn to. Khi đến lượt phải chia theo từng màn hình.
+- Sprint 1 là giả lập nên burndown không nói gì về tốc độ thật của đội.
+- Mới xếp Sprint 1 và 2. Các sprint sau chờ tốc độ thật và câu trả lời của khách.
