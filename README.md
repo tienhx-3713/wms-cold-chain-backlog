@@ -14,7 +14,7 @@ Mã học viên: sẽ bổ sung sau · Đề: Product B
 - Repo: https://github.com/tienhx-3713/wms-cold-chain-backlog
 - GitHub Project: https://github.com/users/tienhx-3713/projects/1
 - Báo cáo chấm SWP: [`swp-report/report.html`](./swp-report/report.html)
-- Kiểm cửa sổ ẩn danh: đang kiểm
+- Kiểm cửa sổ ẩn danh: đã mở thử repo, Project, issue và báo cáo trên trình duyệt không đăng nhập GitHub, 2026-12-30
 
 ## Cấu trúc repo
 

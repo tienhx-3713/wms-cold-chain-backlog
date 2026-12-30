@@ -19,7 +19,7 @@ Toàn bộ nội dung repo do AI (Claude Code) soạn. Phần 2 ghi rõ con ngư
 | Chia task | Đủ 80 chức năng, đủ 49 chỗ lệch, đủ 36 màn hình có spec, không việc nào phụ thuộc vào việc không tồn tại | Chưa duyệt từng issue |
 | Chấm SWP | Skill kiểm công thức và quy tắc | Đã xem giải thích 5 issue mẫu và giữ nguyên cả 5, 2026-12-30. 118 việc còn lại chưa xem từng điểm |
 | Quy giờ, so LAB-1 | Tổng epic bằng tổng việc | Chưa duyệt riêng |
-| Tạo repo và Project | Đọc lại cả 167 issue từ GitHub, so với backlog gốc: cha con, trạng thái, SWP, giờ, người phụ trách, Iteration đều khớp. Quét trước khi đăng: không có tên khách, thông tin cá nhân, khoá bí mật, đoạn chép từ RFP | Đã đồng ý tạo repo và Project công khai, với điều kiện không lộ thông tin mật |
+| Tạo repo và Project | Đọc lại cả 167 issue từ GitHub, so với backlog gốc: cha con, trạng thái, SWP, giờ, người phụ trách, Iteration đều khớp. Quét trước khi đăng: không có tên khách, thông tin cá nhân, khoá bí mật, đoạn chép từ RFP. Đã mở repo và Project khi không đăng nhập | Đã đồng ý tạo repo và Project công khai, với điều kiện không lộ thông tin mật |
 
 Vấn đề đã gặp:
 
