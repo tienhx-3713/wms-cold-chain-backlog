@@ -4,7 +4,9 @@
 
 - **Epic** là một mảng nghiệp vụ hoặc một ràng buộc lớn. **Issue** gom các việc của một màn hình hay một hàm xử lý. **Sub-issue** là việc giao cho một người. Epic nhỏ thì việc nằm thẳng dưới epic.
 - **Độ hạt:** một việc có một đầu mối, một phần spec, một kết quả kiểm được. Việc code ở mức 2 đến 12 SWP. Màn hình, API và hàm DB tách riêng khi hai người làm song song được.
-- **Điểm và giờ** chỉ ghi ở việc cuối cùng. Issue và epic là tổng của con.
+- **Điểm và giờ** ghi ở việc cuối cùng, trong hai trường SWP và Giờ ước tính. Issue gom và epic có hai trường riêng, Tổng SWP con và Tổng giờ con, để không cộng trùng.
+- **Người phụ trách** là giả định. Issue gom và epic ghi người nhận nhiều giờ nhất trong các việc con.
+- **Iteration** chỉ xếp cho việc của Sprint 1 và Sprint 2. Việc còn lại để trống, chờ tốc độ thật của đội.
 - **Xong** nghĩa là: đủ các dòng "Xong khi" trong issue, có unit test, qua review, chạy được ở môi trường dev. Việc viết spec xong khi tech lead đã soát; việc hỏi khách xong khi có trả lời bằng văn bản.
 - **Phụ thuộc** ghi ở cuối issue. Việc chưa đủ đầu vào thì để trạng thái Blocked.
 

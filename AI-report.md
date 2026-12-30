@@ -12,6 +12,14 @@ Toàn bộ nội dung repo do AI (Claude Code) soạn. Phần 2 ghi rõ con ngư
 | Báo cáo tiến độ | Script | Trạng thái và ngày xong là dữ liệu giả lập. Số còn lại mỗi ngày, burndown, bảng trạng thái đều tính từ dữ liệu đó |
 | Ghi lên GitHub Project | Agent chạy `gh` (GitHub CLI) | Agent chạy một script theo từng bước: tạo 167 issue đúng thứ tự số, nối cha con, tạo trường, rồi ghi SWP và giờ từ đúng file kết quả đã duyệt. Điểm không gõ tay. Mỗi bước lưu tiến độ để chạy lại không tạo trùng |
 
+**Cách viết prompt.** Người làm bài đưa nguyên đề LAB-5, yêu cầu làm sau LAB-4 và dựa trên toàn bộ output LAB-4, rồi ra quyết định ở từng điểm dừng. AI tự cụ thể hóa thành các ràng buộc cho từng việc:
+
+- **Chia task:** nguồn duy nhất là spec LAB-4; mỗi màn hình, hàm xử lý và chỗ lệch prototype phải có issue nhận; thiếu spec thì tạo issue viết spec, không đoán việc code.
+- **Chấm SWP:** chấm riêng Scope và Complexity theo thang của skill, mỗi điểm một câu lý do; không nhìn số giờ khi chấm; thiếu thông tin thì giảm độ tin cậy, không tăng điểm.
+- **Quy giờ:** một quy tắc cho mọi issue, rút từ số LAB-1; không sửa giờ riêng từng việc.
+- **Báo cáo tiến độ:** viết cho khách đọc, nêu trễ ngay dòng đầu; mỗi rủi ro có mốc, hành động, người làm và hạn.
+- **Đưa lên GitHub:** người làm bài đặt điều kiện không lộ thông tin mật; AI quét nội dung trước, tạo sau, rồi đọc lại để so.
+
 ## 2. Soát kết quả
 
 | Bước | Máy kiểm | Người |

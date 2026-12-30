@@ -2,7 +2,7 @@
 
 ## 1. Báo cáo HTML
 
-[`swp-report/report.html`](./swp-report/report.html), tạo bằng skill `tkm:estimate-swp`. Tải file về mở bằng trình duyệt để xem đủ bảng và bộ lọc.
+[`swp-report/report.html`](./swp-report/report.html), tạo bằng skill `tkm:estimate-swp`. Tải file về mở bằng trình duyệt để xem đủ bảng và bộ lọc. Báo cáo chỉ dùng để xem SWP: nút "Giờ" trong đó nhân một hệ số chung, mặc định 1, nên không khớp cách quy đổi ở phần 3.
 
 ## 2. Issue mẫu để kiểm
 
